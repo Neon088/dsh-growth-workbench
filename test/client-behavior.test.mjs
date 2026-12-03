@@ -18,7 +18,7 @@ const names = [
   'pageQuery', 'mergeRecordPage', 'usePagedList', 'useLinkedRecords', 'useAsync', 'responseWarning',
   'metricDraftChanged', 'resolveCalendarTopic', 'chooseCalendarVariant', 'moveCalendarEntry', 'fanoutPartialReceipt',
   'deleteVariantWithBaseline', 'variantPathTo', 'advanceVariant', 'indexBy', 'homeActions', 'workspaceTabTarget', 'columnResizeDelta',
-  'keyboardActivate', 'expandedPixelColumnWidths', 'readSavedWidths', 'writeSavedWidths', 'installExpandingPixelColumnDrag', 'usePixelColumnWidths', 'expandingPixelColResizeStart', 'installModalFocus',
+  'keyboardActivate', 'expandedPixelColumnWidths', 'transferPixelColumnWidths', 'pixelTableWidth', 'readSavedWidths', 'writeSavedWidths', 'installExpandingPixelColumnDrag', 'usePixelColumnWidths', 'expandingPixelColResizeStart', 'installModalFocus',
   'useStableFieldId', 'associateField', 'Field', 'ErrorBar', 'PlatformInput', 'AccountPicker',
   'PlatformMultiInput', 'splitPlatforms', 'MultiSelect', 'SourceSelect', 'ComboField', 'splitCombo', 'joinCombo',
   'useRecordFilter', 'matchRecord', 'splitTags', 'detailCrumbOf', 'useDetailCrumb', 'TopicsCard', 'StudioCard',
@@ -114,6 +114,7 @@ const context = vm.createContext({
   put: () => { throw new Error('unmocked put') }, del: () => { throw new Error('unmocked del') },
   askConfirm: () => false, Icon: () => null, normalizeStatus: (value) => String(value ?? ''), normalizePlatform: (value) => String(value ?? '').trim(),
   platformOptions: (items) => [...new Set(items.filter((value) => value !== undefined && value !== null && value !== ''))],
+  attachInputActions: () => () => {},
   PLATFORMS: ['抖音', '小红书'],
 })
 vm.runInContext("const DraftContext = 'draft', RefreshContext = 'refresh', VaultChangeContext = 'vault'; const chatPreviewState = { url: '' }; function useChatPreview() { return chatPreviewState.url } function setChatPreview(url) { chatPreviewState.url = String(url ?? '') } globalThis.__setPreview = (url) => { chatPreviewState.url = String(url ?? '') }; let fieldSerial = 0; const modalStack = [];\n" + comboLine + '\n' + operationalHelperConstants + '\n' + source.slice(transitionStart, transitionEnd + 6) + '\n' + names.map(bodyOf).join('\n') + '\nglobalThis.api = { ' + names.join(', ') + ' };', context)
@@ -494,7 +495,7 @@ test('pointercancel, blur and explicit unmount cleanup remove all column drag li
     const table = { isConnected: true, getBoundingClientRect: () => ({ width: 100 }) }; let widths
     const event = { currentTarget: { closest: () => table }, clientX: 10, preventDefault() {}, stopPropagation() {} }
     const stop = api.installExpandingPixelColumnDrag(event, [50, 50], 0, (value) => { widths = value }, [], doc, host)
-    doc.emit('pointermove', { clientX: 30 }); assert.deepEqual(plain(widths), [70, 50])
+    doc.emit('pointermove', { clientX: 30 }); assert.deepEqual(plain(widths), [52, 48])
     if (end === 'cleanup') stop(); else (end === 'blur' ? host : doc).emit(end)
     stop(); assert.equal(doc.count(), 0); assert.equal(host.count(), 0); assert.equal(classes.size, 0)
   }
