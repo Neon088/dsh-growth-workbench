@@ -34,3 +34,32 @@
     },
     "client": {
       "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  },
+  "author": "Neon088",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Neon088/dsh-growth-workbench.git"
+  },
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "growth",
+    "ecommerce",
+    "marketing",
+    "obsidian",
+    "workbench"
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.0-rc.1 <0.3.0-0"
+  }
+}
