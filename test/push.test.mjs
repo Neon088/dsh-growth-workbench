@@ -40,7 +40,11 @@ function extract(name) {
   throw new Error('括号没配平 ' + name)
 }
 
-const inputBridgeDecl = src.match(/    const inputBridge = \{ actions: null \}/)[0]
+const inputBridgeStart = src.indexOf('    const inputBridge = { actions: null, sources: new Map(), last: null }')
+if (inputBridgeStart === -1) throw new Error('没找到 inputBridge')
+const inputBridgeEnd = src.indexOf('\n    }', inputBridgeStart) + 6
+const inputBridgeDecl = src.slice(inputBridgeStart, inputBridgeEnd)
+const domFn = extract('domSetComposer')
 const pushFn = extract('pushToAgent')
 // PUSH_PROMPTS 是一段常量对象字面量，直接按起止标记切出来塞进沙箱。
 const pStart = src.indexOf('    const NL1 = String.fromCharCode(10)')
@@ -108,8 +112,11 @@ const build = (fetcher = async () => ({ note: { text: '' } })) =>
     'API',
     'get',
     'window',
+    'document',
     `
     ${inputBridgeDecl}
+    const chatColumn = { open: null }
+    ${domFn}
     ${noteLogFn}
     ${confirmFn}
     ${pushFn}
@@ -121,7 +128,7 @@ const build = (fetcher = async () => ({ note: { text: '' } })) =>
     ${replaceSectionFn}
     return { pushToAgent, pushToAgentFromPath, pushListToAgent, summarizeRecords, inputBridge, confirmUnsavedIfNeeded, replaceSectionText, PUSH_PROMPTS }
     `,
-  )(null, '/api/dsh-growth', fetcher, { confirm: () => true })
+  )(null, '/api/dsh-growth', fetcher, { confirm: () => true }, undefined)
 
 let pass = 0
 let fail = 0
